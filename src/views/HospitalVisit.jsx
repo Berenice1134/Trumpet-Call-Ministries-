@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
+import AutoImageCarousel from "../components/AutoImageCarousel.jsx";
 import {
   ArrowRight,
   CalendarDays,
@@ -40,15 +41,42 @@ const hospitalPhotos = [
     key: name,
     src: `${import.meta.env.BASE_URL}assets/hospital-infantil/${name}.jpeg`,
   })),
-  ...Array.from({ length: 16 }, (_, index) => ({
-    key: `hospitalNew${String(index + 6).padStart(2, "0")}`,
-    src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-${String(index + 6).padStart(2, "0")}.jpeg`,
-  })),
+  ...Array.from({ length: 16 }, (_, index) => index + 6)
+    .filter((number) => number !== 11 && number !== 13)
+    .map((number) => ({
+      key: `hospitalNew${String(number).padStart(2, "0")}`,
+      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-${String(number).padStart(2, "0")}.jpeg`,
+    })),
   ...["img_2675", "img_2659", "img_2596", "img_2668"].map((name) => ({
     key: name,
     src: `${import.meta.env.BASE_URL}assets/hospital-infantil/${name}.jpeg`,
   })),
+  ...Array.from({ length: 6 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      key: `hitNovember2026${number}`,
+      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-noviembre-2026-${number}.jpeg`,
+      labelEs: [
+        "Actividades y apoyo para niños en el hospital",
+        "Entrega de apoyo y actividades en el HIT",
+        "Acompañamiento a familias en el hospital",
+        "Apoyo a una paciente y personal del hospital",
+        "Entrega de apoyo durante una visita al HIT",
+        "Voluntarias y familias en una jornada de hospital",
+      ][index],
+      labelEn: [
+        "Activities and support for children at the hospital",
+        "Support and activities at the HIT",
+        "Supporting families at the hospital",
+        "Support for a patient and hospital staff",
+        "Providing support during a HIT visit",
+        "Volunteers and families during a hospital visit",
+      ][index],
+    };
+  }),
 ];
+
+const hospitalHeroPhotos = hospitalPhotos.slice(-6);
 
 const cartolandiaFirstVisitPhotos = Array.from({ length: 21 }, (_, index) => ({
   src: `${import.meta.env.BASE_URL}assets/misiones/cartolandia-primera-${String(index + 1).padStart(2, "0")}.jpeg`,
@@ -252,7 +280,7 @@ const hospitalMilestones = [
     textEn:
       "The Children's Hospital of Tlaxcala asked the ministry to sponsor the nephrology area, as it is often overlooked.",
     icon: Star,
-    photoSrc: `${import.meta.env.BASE_URL}assets/hospital-infantil/hito-01-enero.jpg`,
+    photoSrc: `${import.meta.env.BASE_URL}assets/misiones/timeline-enero-2026.jpeg`,
   },
   {
     dateEs: "27 de febrero",
@@ -324,7 +352,7 @@ const hospitalMilestones = [
     textEn:
       "The ministry seeks to meet the needs of children in the nephrology area of the Children's Hospital of Tlaxcala.",
     icon: Target,
-    photoIndex: 20,
+    photoSrc: `${import.meta.env.BASE_URL}assets/hospital-infantil/hito-2027.jpeg`,
   },
 ];
 
@@ -824,17 +852,13 @@ export default function HospitalVisit() {
             </div>
 
             <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <figure className="photo-frame h-[370px] w-full ring-2 ring-white/15 sm:h-[460px] lg:h-[500px]">
-                <img
-                  src={hospitalPhotos[5].src}
-                  alt={t("hospital.photoLabels.hit-visita-agosto-01")}
-                  className="h-full w-full object-cover object-top"
-                />
-                <div className="photo-overlay" />
-                <figcaption className="absolute bottom-5 left-5 right-5 text-sm font-semibold text-white/95">
-                  {t("hospital.photoLabels.hospitalNew06")}
-                </figcaption>
-              </figure>
+              <AutoImageCarousel
+                photos={hospitalHeroPhotos}
+                language={language}
+                getLabel={(photo) => (language === "en" ? photo.labelEn : photo.labelEs)}
+                heightClassName="h-[370px] sm:h-[460px] lg:h-[500px]"
+                className="ring-2 ring-white/15"
+              />
             </div>
           </div>
 

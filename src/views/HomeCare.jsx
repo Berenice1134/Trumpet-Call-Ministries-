@@ -180,7 +180,7 @@ const homeCareTimelineIcons = [
 
 const impactPhotoKeys = ["pantryDisplay", "singlePantry"];
 
-const activityPhotoKeys = ["twoBags", "elderPantry"];
+const activityPhotoKeys = ["elderPantry"];
 
 const heroPhotos = heroPhotoKeys.map(findPhoto).filter(Boolean);
 const zonasPhotos = zonasPhotoKeys.map(findPhoto).filter(Boolean);
@@ -1173,8 +1173,8 @@ export default function HomeCare() {
               <PhotoGrid
                 photos={activityPhotos}
                 language={language}
-                gridClassName="grid grid-cols-1 gap-5 sm:grid-cols-2"
-                itemClassName="h-[310px] sm:h-[350px] w-full"
+                gridClassName="grid grid-cols-1 gap-5"
+                itemClassName="h-[380px] sm:h-[460px] w-full"
               />
             </div>
           </div>

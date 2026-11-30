@@ -44,7 +44,7 @@ const dashboardItems = [
     to: "/misiones",
     key: "hospital",
     icon: HeartPulse,
-    image: asset("hospital-infantil/hospital-nuevo-06.jpeg"),
+    image: asset("hospital-infantil/visitas-hospital-inicio.jpeg"),
   },
   {
     to: "/voluntarios",
@@ -56,7 +56,7 @@ const dashboardItems = [
     to: "/donaciones",
     key: "donations",
     icon: HandHeart,
-    image: asset("misiones/cartolandia-03.jpeg"),
+    image: asset("misiones/donaciones-impacto-inicio.jpeg"),
   },
   {
     to: "/reportes",
@@ -254,6 +254,7 @@ const ministryTimelineByLanguage = {
       title: "Misión a Cartolandia con Mensaje de Vida",
       text: "Se regresó a Cartolandia para apoyar a 35 familias en colaboración con la Iglesia Mensaje de Vida.",
       image: "misiones/timeline-febrero-2025.jpeg",
+      imagePosition: "center 32%",
       details: [
         "La misión confirmó la necesidad de volver a comunidades que requieren seguimiento.",
         "La colaboración con iglesias locales ayudó a identificar y acompañar mejor a las familias.",
@@ -452,6 +453,7 @@ const ministryTimelineByLanguage = {
       title: "Mission to Cartolandia with Mensaje de Vida",
       text: "The ministry returned to Cartolandia to support 35 families in collaboration with Mensaje de Vida Church.",
       image: "misiones/timeline-febrero-2025.jpeg",
+      imagePosition: "center 32%",
       details: [
         "The mission confirmed the need to return to communities that need follow-up.",
         "Collaboration with local churches helped identify and accompany families more closely.",
@@ -1105,6 +1107,7 @@ export default function Home() {
                     src={asset(activeTimelineItem.image)}
                     alt={language === "en" ? "Ministry community and service" : "Comunidad y servicio del ministerio"}
                     className="h-full w-full rounded-2xl bg-white object-cover"
+                    style={{ objectPosition: activeTimelineItem.imagePosition ?? "center" }}
                     loading="lazy"
                   />
                 ) : (

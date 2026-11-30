@@ -125,6 +125,30 @@ const homeCarePhotos = [
     key: "homeVisitWheelchairCare",
     src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-13.jpeg`,
   },
+  {
+    key: "activityVisitElderChild",
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-14.jpeg`,
+    labelEs: "Acompañamiento a una adulta mayor y un niño",
+    labelEn: "Supporting an older adult and a child",
+  },
+  {
+    key: "activityVisitFamily",
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-15.jpeg`,
+    labelEs: "Visita y entrega de despensa a una familia",
+    labelEn: "Home visit and pantry delivery to a family",
+  },
+  {
+    key: "activityVisitPantry",
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-16.jpeg`,
+    labelEs: "Acompañamiento durante una entrega de despensa",
+    labelEn: "Support during a pantry delivery",
+  },
+  {
+    key: "activityVisitWheelchair",
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-17.jpeg`,
+    labelEs: "Visita a una persona que recibe apoyo en casa",
+    labelEn: "Visiting a person receiving support at home",
+  },
 ];
 
 const findPhoto = (key) => homeCarePhotos.find((p) => p.key === key);
@@ -152,7 +176,12 @@ const homeCareTimelineIcons = [
 
 const impactPhotoKeys = ["pantryDisplay", "singlePantry"];
 
-const activityPhotoKeys = ["twoBags", "elderPantry"];
+const activityPhotoKeys = [
+  "activityVisitElderChild",
+  "activityVisitFamily",
+  "activityVisitPantry",
+  "activityVisitWheelchair",
+];
 
 const heroPhotos = heroPhotoKeys.map(findPhoto).filter(Boolean);
 const zonasPhotos = zonasPhotoKeys.map(findPhoto).filter(Boolean);
@@ -1142,11 +1171,11 @@ export default function HomeCare() {
             </div>
 
             <div className="reveal lg:col-span-6">
-              <PhotoGrid
+              <AutoImageCarousel
                 photos={activityPhotos}
                 language={language}
-                gridClassName="grid grid-cols-1 gap-5 sm:grid-cols-2"
-                itemClassName="h-[310px] sm:h-[350px] w-full"
+                getLabel={(photo) => (language === "en" ? photo.labelEn : photo.labelEs)}
+                heightClassName="h-[320px] sm:h-[395px]"
               />
             </div>
           </div>

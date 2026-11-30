@@ -1,4 +1,4 @@
-import {
+﻿import {
   BookOpen,
   ChevronDown,
   ChevronLeft,
@@ -72,8 +72,6 @@ const volunteerGroups = [
     statsEn: ["Faith in action", "Community support", "Prayer"],
     color: "from-ministry-teal to-ministry-blue",
     photos: [
-      { key: "sd1", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-01.jpeg` },
-      { key: "sd2", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-02.jpeg` },
       { key: "sd3", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-03.jpeg` },
       { key: "sd4", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-04.jpeg` },
       { key: "sd5", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-05.jpeg` },
@@ -102,8 +100,6 @@ const volunteerGroups = [
     color: "from-amber-400 to-ministry-gold",
     photos: [
       { key: "l1", src: `${import.meta.env.BASE_URL}assets/voluntarios/leoncitas/leoncitas-01.jpeg` },
-      { key: "l2", src: `${import.meta.env.BASE_URL}assets/voluntarios/leoncitas/leoncitas-02.jpeg` },
-      { key: "l3", src: `${import.meta.env.BASE_URL}assets/voluntarios/leoncitas/leoncitas-03.jpeg` },
       { key: "l4", src: `${import.meta.env.BASE_URL}assets/voluntarios/leoncitas/leoncitas-04.jpeg` },
       { key: "l5", src: `${import.meta.env.BASE_URL}assets/voluntarios/leoncitas/leoncitas-05.jpeg` },
       { key: "l6", src: `${import.meta.env.BASE_URL}assets/voluntarios/leoncitas/leoncitas-06.jpeg` },

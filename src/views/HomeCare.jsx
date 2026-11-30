@@ -165,6 +165,10 @@ const heroPhotoKeys = [
   "homeVisitChildMilk",
   "homeVisitChildMilkNew",
   "homeVisitFamilyDoorwayNew",
+  "activityVisitElderChild",
+  "activityVisitFamily",
+  "activityVisitPantry",
+  "activityVisitWheelchair",
 ];
 
 const homeCareTimelineIcons = [
@@ -176,12 +180,7 @@ const homeCareTimelineIcons = [
 
 const impactPhotoKeys = ["pantryDisplay", "singlePantry"];
 
-const activityPhotoKeys = [
-  "activityVisitElderChild",
-  "activityVisitFamily",
-  "activityVisitPantry",
-  "activityVisitWheelchair",
-];
+const activityPhotoKeys = ["twoBags", "elderPantry"];
 
 const heroPhotos = heroPhotoKeys.map(findPhoto).filter(Boolean);
 const zonasPhotos = zonasPhotoKeys.map(findPhoto).filter(Boolean);
@@ -1171,11 +1170,11 @@ export default function HomeCare() {
             </div>
 
             <div className="reveal lg:col-span-6">
-              <AutoImageCarousel
+              <PhotoGrid
                 photos={activityPhotos}
                 language={language}
-                getLabel={(photo) => (language === "en" ? photo.labelEn : photo.labelEs)}
-                heightClassName="h-[320px] sm:h-[395px]"
+                gridClassName="grid grid-cols-1 gap-5 sm:grid-cols-2"
+                itemClassName="h-[310px] sm:h-[350px] w-full"
               />
             </div>
           </div>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import AutoImageCarousel from "../components/AutoImageCarousel.jsx";
 import {
   ArrowRight,
   CalendarDays,
@@ -776,6 +775,7 @@ export default function HospitalVisit() {
 
   const [lightbox, setLightbox] = useState(null);
   const [showFullStory, setShowFullStory] = useState(false);
+  const [activeHospitalHeroPhotoIndex, setActiveHospitalHeroPhotoIndex] = useState(0);
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState(0);
 
   const openLightbox = (photos, index = 0) => setLightbox({ photos, index });
@@ -800,6 +800,13 @@ export default function HospitalVisit() {
   const activeMilestonePhoto =
     milestonePhotosDisplay[activeMilestoneIndex] ?? milestonePhotosDisplay[0];
   const milestoneProgress = ((activeMilestoneIndex + 1) / hospitalMilestones.length) * 100;
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveHospitalHeroPhotoIndex((index) => (index + 1) % hospitalHeroPhotos.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const goPrevMilestone = () =>
     setActiveMilestoneIndex((curr) =>
@@ -851,14 +858,35 @@ export default function HospitalVisit() {
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <AutoImageCarousel
-                photos={hospitalHeroPhotos}
-                language={language}
-                getLabel={(photo) => (language === "en" ? photo.labelEn : photo.labelEs)}
-                heightClassName="h-[370px] sm:h-[460px] lg:h-[500px]"
-                className="ring-2 ring-white/15"
-              />
+            <div className="grid grid-cols-12 items-center gap-3 sm:gap-4">
+              <figure className="photo-frame col-span-7 h-[350px] w-full ring-2 ring-white/15 sm:h-[460px]">
+                <img
+                  key={hospitalHeroPhotos[activeHospitalHeroPhotoIndex].src}
+                  src={hospitalHeroPhotos[activeHospitalHeroPhotoIndex].src}
+                  alt={language === "en" ? "Children's Hospital visit" : "Visita al Hospital Infantil"}
+                  className="gallery-photo-enter h-full w-full object-cover object-top"
+                />
+                <div className="photo-overlay" />
+              </figure>
+              <div className="col-span-5 grid gap-3 sm:gap-4">
+                {[1, 2].map((offset) => {
+                  const photo = hospitalHeroPhotos[
+                    (activeHospitalHeroPhotoIndex + offset) % hospitalHeroPhotos.length
+                  ];
+                  return (
+                    <figure
+                      key={photo.src}
+                      className="photo-frame h-[168px] w-full ring-2 ring-white/15 sm:h-[222px]"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={language === "en" ? "Children's Hospital visit" : "Visita al Hospital Infantil"}
+                        className="gallery-photo-enter h-full w-full object-cover object-top"
+                      />
+                    </figure>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

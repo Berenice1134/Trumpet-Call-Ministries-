@@ -50,7 +50,7 @@ const dashboardItems = [
     to: "/voluntarios",
     key: "volunteers",
     icon: Users,
-    image: asset("voluntarios/voluntarios-04.jpeg"),
+    image: asset("voluntarios/voluntarios-comunidad-inicio.jpeg"),
   },
   {
     to: "/donaciones",
@@ -141,7 +141,7 @@ const ministryTimelineByLanguage = {
       year: "Junio 2021",
       title: "Apertura de English Center",
       text: "English Center Tlaxcala abrió sus puertas y se convirtió en una de las primeras bases de sostenimiento para el ministerio.",
-      image: "home/ministerio-inicio.png",
+      image: "voluntarios/english-center/english-center-inauguracion-agosto-2021.jpeg",
       details: [
         "Las clases particulares de inglés comenzaron a generar recursos para apoyar despensas.",
         "La visión fue usar el trabajo diario como una forma concreta de sostener la misión.",
@@ -169,7 +169,7 @@ const ministryTimelineByLanguage = {
       year: "Agosto 2021",
       title: "Inauguración oficial del English Center",
       text: "La inauguración oficial del English Center fortaleció la base de apoyo al ministerio y dio mayor visibilidad al proyecto.",
-      image: "voluntarios/english-center/english-center-inauguracion-agosto-2021.jpeg",
+      image: "home/ministerio-inicio.png",
       details: [
         "El trabajo educativo y el servicio social empezaron a caminar juntos.",
         "La comunidad pudo ver que el ministerio no solo entregaba ayuda, sino que también buscaba mantenerla.",
@@ -211,7 +211,7 @@ const ministryTimelineByLanguage = {
       year: "Julio 2023",
       title: "Primera misión a Cartolandia",
       text: "Se realizó la primera misión a Cartolandia, apoyando a 47 familias en colaboración con la Iglesia de la Inmaculada Concepción.",
-      image: "misiones/cartolandia-primera-22.jpeg",
+      image: "misiones/timeline-julio-2023.jpeg",
       details: [
         "El ministerio salió a servir fuera de su ruta inicial.",
         "La colaboración con iglesias permitió llegar a familias con necesidades muy visibles.",
@@ -225,7 +225,7 @@ const ministryTimelineByLanguage = {
       year: "Agosto 2023",
       title: "Misión con Cáritas en San José",
       text: "Se apoyó a 53 familias junto con Cáritas, teniendo como sede la Parroquia de San José.",
-      image: "misiones/caritas-san-jose-2023.png",
+      image: "misiones/timeline-agosto-2023.jpeg",
       details: [
         "La alianza permitió organizar mejor la entrega y la atención a familias de la comunidad.",
         "El servicio combinó despensas, presencia del ministerio y apoyo de la comunidad.",
@@ -253,7 +253,7 @@ const ministryTimelineByLanguage = {
       year: "Febrero 2025",
       title: "Misión a Cartolandia con Mensaje de Vida",
       text: "Se regresó a Cartolandia para apoyar a 35 familias en colaboración con la Iglesia Mensaje de Vida.",
-      image: "misiones/cartolandia-mensaje-de-vida-febrero-2025.jpeg",
+      image: "misiones/timeline-febrero-2025.jpeg",
       details: [
         "La misión confirmó la necesidad de volver a comunidades que requieren seguimiento.",
         "La colaboración con iglesias locales ayudó a identificar y acompañar mejor a las familias.",
@@ -281,7 +281,7 @@ const ministryTimelineByLanguage = {
       year: "Enero 2026",
       title: "Misión al Hospital Infantil de Tlaxcala",
       text: "Inició el patrocinio mensual a niños con insuficiencia renal en el Hospital Infantil de Tlaxcala.",
-      image: "hospital-infantil/mision-hospital-enero-2026.jpeg",
+      image: "misiones/timeline-enero-2026.jpeg",
       details: [
         "El ministerio comenzó a servir a niños que reciben diálisis o hemodiálisis.",
         "Se preparan kits, actividades y apoyos prácticos según necesidades aprobadas por el hospital.",
@@ -295,7 +295,7 @@ const ministryTimelineByLanguage = {
       year: "Marzo 2026",
       title: "Primera recaudación con venta de comida",
       text: "Se realizó una recaudación de fondos mediante venta de comida en Loma Bonita para sostener la misión.",
-      image: "misiones/marzo-2026-evento.jpeg",
+      image: "misiones/timeline-marzo-2026.jpeg",
       details: [
         "La comunidad participó comprando alimentos y apoyando el trabajo del ministerio.",
         "La recaudación ayudó a preparar nuevos apoyos para familias y misiones.",
@@ -339,7 +339,7 @@ const ministryTimelineByLanguage = {
       year: "June 2021",
       title: "English Center opens",
       text: "English Center Tlaxcala opened its doors and became one of the first support foundations for the ministry.",
-      image: "home/ministerio-inicio.png",
+      image: "voluntarios/english-center/english-center-inauguracion-agosto-2021.jpeg",
       details: [
         "Private English classes began generating resources for pantry support.",
         "The vision was to use daily work as a concrete way to sustain the mission.",
@@ -367,7 +367,7 @@ const ministryTimelineByLanguage = {
       year: "August 2021",
       title: "Official opening of the English Center",
       text: "The official opening of the English Center strengthened the ministry's support base and brought greater visibility to the project.",
-      image: "voluntarios/english-center/english-center-inauguracion-agosto-2021.jpeg",
+      image: "home/ministerio-inicio.png",
       details: [
         "Education work and social service began walking together.",
         "The community could see that the ministry did not only give help; it wanted to sustain it.",
@@ -409,7 +409,7 @@ const ministryTimelineByLanguage = {
       year: "July 2023",
       title: "First mission to Cartolandia",
       text: "The first Cartolandia mission served 47 families in collaboration with Iglesia de la Inmaculada Concepción.",
-      image: "misiones/cartolandia-primera-22.jpeg",
+      image: "misiones/timeline-julio-2023.jpeg",
       details: [
         "The ministry stepped beyond its first home visit route.",
         "Church collaboration made it possible to reach families with very visible needs.",
@@ -423,7 +423,7 @@ const ministryTimelineByLanguage = {
       year: "August 2023",
       title: "Mission with Cáritas at San José",
       text: "The ministry supported 53 families together with Cáritas, hosted at San José Parish.",
-      image: "misiones/caritas-san-jose-2023.png",
+      image: "misiones/timeline-agosto-2023.jpeg",
       details: [
         "The partnership helped organize delivery and care for families in the community.",
         "The service combined pantry support, presence, and collaboration with a recognized aid institution.",
@@ -451,7 +451,7 @@ const ministryTimelineByLanguage = {
       year: "February 2025",
       title: "Mission to Cartolandia with Mensaje de Vida",
       text: "The ministry returned to Cartolandia to support 35 families in collaboration with Mensaje de Vida Church.",
-      image: "misiones/cartolandia-mensaje-de-vida-febrero-2025.jpeg",
+      image: "misiones/timeline-febrero-2025.jpeg",
       details: [
         "The mission confirmed the need to return to communities that need follow-up.",
         "Collaboration with local churches helped identify and accompany families more closely.",
@@ -479,7 +479,7 @@ const ministryTimelineByLanguage = {
       year: "January 2026",
       title: "Children's Hospital of Tlaxcala mission",
       text: "Monthly sponsorship began for children with kidney failure at the Children's Hospital of Tlaxcala.",
-      image: "hospital-infantil/mision-hospital-enero-2026.jpeg",
+      image: "misiones/timeline-enero-2026.jpeg",
       details: [
         "The ministry began serving children receiving dialysis or hemodialysis.",
         "Kits, activities, and practical support are prepared according to hospital-approved needs.",
@@ -493,7 +493,7 @@ const ministryTimelineByLanguage = {
       year: "March 2026",
       title: "First food-sale fundraiser",
       text: "A food-sale fundraiser was held in Loma Bonita to sustain the mission.",
-      image: "misiones/marzo-2026-evento.jpeg",
+      image: "misiones/timeline-marzo-2026.jpeg",
       details: [
         "The community participated by buying food and supporting the ministry's work.",
         "The fundraiser helped prepare new support for families and missions.",

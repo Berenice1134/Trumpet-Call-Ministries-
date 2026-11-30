@@ -934,7 +934,7 @@ export default function Volunteers() {
             <div className="lg:col-span-6">
               <figure className="photo-frame aspect-[4/3] w-full shadow-2xl ring-1 ring-white/15">
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/voluntarios/english-center/english-center-02.jpeg`}
+                  src={`${import.meta.env.BASE_URL}assets/voluntarios/voluntarios-inicio.jpeg`}
                   alt={t("volunteers.title")}
                   className="h-full w-full object-cover object-center"
                 />

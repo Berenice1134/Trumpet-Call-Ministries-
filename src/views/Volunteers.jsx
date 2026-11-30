@@ -1243,15 +1243,15 @@ export default function Volunteers() {
                   <Users size={16} />
                   {copy.exploreGroups}
                 </a>
-                <Link to="/misiones" className="btn-ghost-light">
-                  {t("nav.hospital")}
+                <Link to="/donaciones" className="btn-ghost-light">
+                  {language === "en" ? "Donate" : "Donar"}
                 </Link>
               </div>
             </div>
             <div className="lg:col-span-5">
               <figure className="photo-frame h-[310px] w-full ring-1 ring-white/15 sm:h-[380px]">
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/voluntarios/beneficiarios-voluntarios/beneficiarios-voluntarios-13.jpeg`}
+                  src={`${import.meta.env.BASE_URL}assets/voluntarios/donaciones-voluntarios.jpeg`}
                   alt={copy.ctaTitle}
                   loading="lazy"
                   className="h-full w-full object-cover object-center"

@@ -452,7 +452,7 @@ const GroupPhotoCarousel = ({ photos, title, language }) => {
 
   return (
     <>
-      <div className="space-y-3">
+      <div className="min-w-0 w-full space-y-3">
         <figure className="photo-frame relative h-[350px] w-full overflow-hidden bg-ink sm:h-[440px] lg:h-[480px]">
           <img
             src={currentPhoto.src}
@@ -469,16 +469,16 @@ const GroupPhotoCarousel = ({ photos, title, language }) => {
           />
           <div className="photo-overlay z-20" />
 
-          <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
-            <div>
-              <p className="font-display text-lg font-semibold text-white sm:text-xl">
+          <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 p-4 sm:p-6">
+            <div className="min-w-0">
+              <p className="truncate font-display text-base font-semibold text-white sm:text-xl">
                 {title}
               </p>
               <p className="mt-0.5 text-xs font-medium text-white/75">
                 {language === "en" ? "Photo" : "Fotografía"} {currentIndex + 1} / {totalSlides}
               </p>
             </div>
-            <span className="rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-md">
+            <span className="shrink-0 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-md">
               {currentIndex + 1} / {totalSlides}
             </span>
           </figcaption>
@@ -510,7 +510,7 @@ const GroupPhotoCarousel = ({ photos, title, language }) => {
         </figure>
 
         {/* Miniaturas de la galería del grupo */}
-        <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1">
+        <div className="no-scrollbar flex w-full max-w-full gap-2.5 overflow-x-auto pb-1">
           {photos.map((photo, index) => (
             <button
               key={photo.key}
@@ -1025,10 +1025,10 @@ export default function Volunteers() {
           {/* Panel principal del grupo seleccionado con fotografía protagonista */}
           <div
             id={selectedGroup.id}
-            className="mt-8 grid items-start gap-8 rounded-[2rem] border border-ink/5 bg-cream p-6 shadow-soft sm:p-8 lg:grid-cols-12 lg:p-10"
+            className="mt-8 grid items-start gap-8 overflow-hidden rounded-[2rem] border border-ink/5 bg-cream p-4 shadow-soft sm:p-8 lg:grid-cols-12 lg:p-10"
           >
             {/* Galería grande a la izquierda/derecha */}
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <GroupPhotoCarousel
                 photos={selectedGroup.photos}
                 title={content.title}
@@ -1037,7 +1037,7 @@ export default function Volunteers() {
             </div>
 
             {/* Información editorial del grupo con divulgación progresiva */}
-            <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
+            <div className="flex min-w-0 flex-col justify-between space-y-6 lg:col-span-5">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-ember/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ember">
                   <ActiveGroupIcon size={15} />

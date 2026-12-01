@@ -29,9 +29,12 @@ import ImpactStats from "../components/ImpactStats.jsx";
 import { useLanguage } from "../context/useLanguage.js";
 
 const asset = (path) => `${import.meta.env.BASE_URL}assets/${path}`;
-const heroGalleryPhotos = Array.from({ length: 6 }, (_, index) =>
-  `home/hero/hero-visitas-${String(index + 1).padStart(2, "0")}.jpeg`
-);
+const heroGalleryPhotos = [
+  ...Array.from({ length: 6 }, (_, index) =>
+    `home/hero/hero-visitas-${String(index + 1).padStart(2, "0")}.jpeg`
+  ),
+  "home/hero/hero-visitas-11.jpeg",
+];
 
 const dashboardItems = [
   {
@@ -1197,12 +1200,12 @@ export default function Home() {
               </div>
             </div>
 
-            <figure className="photo-frame h-[310px] w-full ring-2 ring-white/15 sm:h-[380px]">
+            <figure className="photo-frame h-[420px] w-full ring-2 ring-white/15 sm:h-[520px] lg:h-[560px]">
               <img
                 src={asset("home/ninos-reciben-despensa.jpeg")}
                 alt={language === "en" ? "Children receiving a food pantry donation" : "Niños reciben una despensa"}
                 loading="lazy"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-[center_60%]"
               />
             </figure>
           </div>

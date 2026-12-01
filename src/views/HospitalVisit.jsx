@@ -52,29 +52,38 @@ const hospitalPhotos = [
   })),
 ];
 
-const hospitalHeroPhotos = Array.from({ length: 5 }, (_, index) => {
-  const number = String(index + 1).padStart(2, "0");
-  return {
-    key: `hitNovember2026${number}`,
-    src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-noviembre-2026-${number}.jpeg`,
-    labelEs: [
-      "Actividades y apoyo para niños en el hospital",
-      "Entrega de apoyo y actividades en el HIT",
-      "Acompañamiento a familias en el hospital",
-      "Apoyo a una paciente y personal del hospital",
-      "Entrega de apoyo durante una visita al HIT",
-      "Voluntarias y familias en una jornada de hospital",
-    ][index],
-    labelEn: [
-      "Activities and support for children at the hospital",
-      "Support and activities at the HIT",
-      "Supporting families at the hospital",
-      "Support for a patient and hospital staff",
-      "Providing support during a HIT visit",
-      "Volunteers and families during a hospital visit",
-    ][index],
-  };
-});
+const hospitalHeroPhotos = [
+  ...Array.from({ length: 5 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      key: `hitNovember2026${number}`,
+      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-noviembre-2026-${number}.jpeg`,
+      labelEs: [
+        "Actividades y apoyo para niños en el hospital",
+        "Entrega de apoyo y actividades en el HIT",
+        "Acompañamiento a familias en el hospital",
+        "Apoyo a una paciente y personal del hospital",
+        "Entrega de apoyo durante una visita al HIT",
+      ][index],
+      labelEn: [
+        "Activities and support for children at the hospital",
+        "Support and activities at the HIT",
+        "Supporting families at the hospital",
+        "Support for a patient and hospital staff",
+        "Providing support during a HIT visit",
+      ][index],
+    };
+  }),
+  ...Array.from({ length: 3 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      key: `hitDecember2026${number}`,
+      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-diciembre-2026-${number}.jpeg`,
+      labelEs: "Acompañamiento y apoyo a niños y familias",
+      labelEn: "Care and support for children and families",
+    };
+  }),
+];
 
 const cartolandiaFirstVisitPhotos = Array.from({ length: 21 }, (_, index) => ({
   src: `${import.meta.env.BASE_URL}assets/misiones/cartolandia-primera-${String(index + 1).padStart(2, "0")}.jpeg`,

@@ -181,7 +181,7 @@ export default function Navbar() {
           </span>
         </NavLink>
 
-        <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+        <div className="hidden items-center gap-1 xl:flex">
           {menuGroups.map((group) => {
             const isCurrent = location.pathname === group.path || (group.path === "/misiones" && location.pathname === "/hospital-infantil");
             return (
@@ -254,7 +254,7 @@ export default function Navbar() {
           </NavLink>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 lg:hidden"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 xl:hidden"
             aria-label={t("nav.menu")}
             onClick={() => setIsOpen((value) => !value)}
           >
@@ -264,7 +264,7 @@ export default function Navbar() {
       </nav>
 
       {isOpen && (
-        <div className="max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-ink/5 bg-cream px-4 py-3 lg:hidden">
+        <div className="max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-ink/5 bg-cream px-4 py-3 xl:hidden">
           <div className="mx-auto grid max-w-7xl gap-2">
             <NavLink
               to="/donaciones#donaciones"

@@ -334,7 +334,7 @@ export default function Donations() {
       description: t("donations.homeText"),
       amount: "$250",
       subtitle: copy.perMonth,
-      image: asset("servicio-domiciliar/visita-domiciliar/visita-domiciliar-06.jpeg"),
+      image: asset("donaciones/apoyo-mensual-domiciliar.jpg"),
       imageAlt:
         language === "en"
           ? "Monthly home care pantry delivery"
@@ -349,7 +349,7 @@ export default function Donations() {
       description: t("donations.hospitalText"),
       amount: "$500",
       subtitle: copy.perMonth,
-      image: asset("hospital-infantil/hit-visita-agosto-03.jpeg"),
+      image: asset("donaciones/opcion-mensual-hospital.jpg"),
       imageAlt:
         language === "en"
           ? "Support for children at the Children's Hospital of Tlaxcala"
@@ -364,7 +364,8 @@ export default function Donations() {
       description: t("donations.giftText"),
       amount: copy.custom,
       subtitle: copy.chooseAmount,
-      image: asset("misiones/cartolandia-03.jpeg"),
+      image: asset("donaciones/opcion-regalo.jpg"),
+      imagePosition: "object-center",
       imageAlt:
         language === "en"
           ? "Community mission and food support"
@@ -450,11 +451,11 @@ export default function Donations() {
             <div className="mx-auto w-full max-w-md lg:max-w-none">
               <figure className="photo-frame h-[370px] w-full ring-2 ring-white/15 sm:h-[460px] lg:h-[500px]">
                 <img
-                  src={asset("servicio-domiciliar/visita-domiciliar/visita-domiciliar-04.jpeg")}
+                  src={asset("donaciones/donaciones-principal.jpg")}
                   alt={
                     language === "en"
-                      ? "Warm embrace during a ministry food delivery in the State of Tlaxcala"
-                      : "Abrazo cálido durante la entrega de alimento en el Estado de Tlaxcala"
+                      ? "Child hugging food support delivered by the ministry in the State of Tlaxcala"
+                      : "Niña abrazando el alimento entregado por el ministerio en el Estado de Tlaxcala"
                   }
                   className="h-full w-full object-cover object-top"
                 />
@@ -507,7 +508,7 @@ export default function Donations() {
                     src={plan.image}
                     alt={plan.imageAlt}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top"
+                    className={`h-full w-full object-cover ${plan.imagePosition ?? "object-top"}`}
                   />
                   <div className="photo-overlay" />
                   {plan.featured && (

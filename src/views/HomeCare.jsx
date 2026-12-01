@@ -82,10 +82,6 @@ const homeCarePhotos = [
     src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-06.jpeg`,
   },
   {
-    key: "homeVisitChildMilk",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-07.jpeg`,
-  },
-  {
     key: "homeVisitFamilyBag",
     src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/visita-domiciliar-08.jpeg`,
   },
@@ -162,7 +158,6 @@ const heroPhotoKeys = [
   "homeVisitWheelchairCare",
   "homeFamily",
   "homeVisitElderlyWomanBag",
-  "homeVisitChildMilk",
   "homeVisitChildMilkNew",
   "homeVisitFamilyDoorwayNew",
   "activityVisitElderChild",

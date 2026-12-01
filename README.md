@@ -152,7 +152,8 @@ El proyecto vivirá en producción en **Vercel** con dominio personalizado regis
 - **Conexión del dominio (Porkbun → Vercel)**:
   1. Agregar el dominio personalizado en *Project Settings → Domains* dentro de Vercel.
   2. Configurar en **Porkbun** los registros DNS indicados por Vercel (registro `A` para el dominio raíz `@` y `CNAME` para `www`).
-  3. Una vez activo el dominio propio en Vercel, cambiar `base` a `'/'` en [`vite.config.js`](vite.config.js) y actualizar las URLs absolutas de Open Graph (`og:url`, `og:image`, `twitter:image`) en [`index.html`](index.html) con el dominio definitivo.
+  3. Una vez activo el dominio propio en Vercel, actualizar las URLs absolutas de Open Graph (`og:url`, `og:image`, `twitter:image`) en [`index.html`](index.html) con el dominio definitivo.
+  - Nota: [`vite.config.js`](vite.config.js) ya está configurado con `base: '/'` y [`vercel.json`](vercel.json) incluye el rewrite SPA para que todas las subrutas (`/donaciones`, `/misiones`, etc.) funcionen al recargar.
 
 ### Entorno previo / pruebas: GitHub Pages
 

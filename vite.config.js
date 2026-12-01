@@ -13,7 +13,7 @@ const githubPagesSpaFallback = {
 
 export default defineConfig({
   plugins: [react(), githubPagesSpaFallback],
-  base: '/Trumpet-Call-Ministries-/',
+  base: '/',
   build: {
     rollupOptions: {
       output: {

@@ -63,7 +63,7 @@ const homeCarePhotos = [
   },
   {
     key: "elderPantry",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-11.jpg`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/momentos-servicio-familia.jpeg`,
   },
   {
     key: "homeFamily",
@@ -155,7 +155,6 @@ const findPhoto = (key) => homeCarePhotos.find((p) => p.key === key);
 const zonasPhotoKeys = ["zonesVisitApril2025", "zonesVisitJanuary2025"];
 const heroPhotoKeys = [
   "homeVisitDoorwayCare",
-  "homeVisitWheelchairCare",
   "homeFamily",
   "homeVisitElderlyWomanBag",
   "homeVisitChildMilkNew",

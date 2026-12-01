@@ -52,7 +52,7 @@ const hospitalPhotos = [
   })),
 ];
 
-const hospitalHeroPhotos = Array.from({ length: 6 }, (_, index) => {
+const hospitalHeroPhotos = Array.from({ length: 5 }, (_, index) => {
   const number = String(index + 1).padStart(2, "0");
   return {
     key: `hitNovember2026${number}`,

@@ -29,7 +29,7 @@ import ImpactStats from "../components/ImpactStats.jsx";
 import { useLanguage } from "../context/useLanguage.js";
 
 const asset = (path) => `${import.meta.env.BASE_URL}assets/${path}`;
-const heroGalleryPhotos = Array.from({ length: 10 }, (_, index) =>
+const heroGalleryPhotos = Array.from({ length: 6 }, (_, index) =>
   `home/hero/hero-visitas-${String(index + 1).padStart(2, "0")}.jpeg`
 );
 
@@ -1007,8 +1007,8 @@ export default function Home() {
           <div className="mt-12 rounded-[1.75rem] bg-gradient-to-r from-ink via-[#0D2B52] to-ink px-6 py-10 text-center text-white shadow-soft sm:px-12">
             <p className="mx-auto max-w-3xl font-display text-2xl italic leading-snug text-white/95 sm:text-3xl">
               {language === "en"
-                ? "\u201cCarry each other\u2019s burdens, and in this way you will fulfill the law of Christ.\u201d \u2014 Galatians 6:2"
-                : "\u201cSobrellevad los unos las cargas de los otros, y cumplid as\u00ed la ley de Cristo.\u201d \u2014 G\u00e1latas 6:2"}
+                ? "\u201cEach of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.\u201d \u2014 2 Corinthians 9:7"
+                : "\u201cCada uno d\u00e9 como propuso en su coraz\u00f3n: no con tristeza, ni por necesidad, porque Dios ama al dador alegre.\u201d \u2014 2 Corintios 9:7"}
             </p>
           </div>
         </div>

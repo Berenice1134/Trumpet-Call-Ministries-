@@ -26,7 +26,7 @@ import {
 import { useLanguage } from "../context/useLanguage.js";
 
 const hospitalPhotos = [
-  ...Array.from({ length: 5 }, (_, index) => ({
+  ...Array.from({ length: 4 }, (_, index) => ({
     key: `hospitalNew${String(index + 1).padStart(2, "0")}`,
     src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-${String(index + 1).padStart(2, "0")}.jpeg`,
   })),
@@ -41,7 +41,7 @@ const hospitalPhotos = [
     src: `${import.meta.env.BASE_URL}assets/hospital-infantil/${name}.jpeg`,
   })),
   ...Array.from({ length: 16 }, (_, index) => index + 6)
-    .filter((number) => number !== 11 && number !== 13)
+    .filter((number) => ![11, 13, 19, 20].includes(number))
     .map((number) => ({
       key: `hospitalNew${String(number).padStart(2, "0")}`,
       src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-${String(number).padStart(2, "0")}.jpeg`,
@@ -338,7 +338,7 @@ const hospitalMilestones = [
     textEn:
       "Special pajamas were distributed to cover the body without needing to remove all clothing, allowing only the catheter area to be uncovered; sandals and Hypafix bands to secure the catheter were also delivered.",
     icon: HeartPulse,
-    photoIndex: 4,
+    photoSrc: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-05.jpeg`,
   },
   {
     dateEs: "2027",

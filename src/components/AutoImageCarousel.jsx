@@ -1,6 +1,18 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
+/**
+ * Carrusel fotográfico con avance automático cada 5 segundos, fondo difuminado
+ * para armonizar distintas proporciones, botones de navegación e indicadores.
+ *
+ * @param {object} props
+ * @param {Array<{ key?: string, src: string, alt?: string, label?: string }>} props.photos - Arreglo de imágenes a mostrar.
+ * @param {(photo: object) => string} [props.getLabel] - Función para obtener el pie de foto o texto alternativo.
+ * @param {"es"|"en"} [props.language="es"] - Idioma para las etiquetas de accesibilidad.
+ * @param {string} [props.className=""] - Clases adicionales para el contenedor raíz.
+ * @param {string} [props.heightClassName="h-[400px] sm:h-[480px]"] - Clases de altura responsiva.
+ * @param {"cover"|"contain"} [props.imageFit="cover"] - Modo de ajuste de la imagen principal.
+ */
 export default function AutoImageCarousel({
   photos,
   getLabel = (photo) => photo.alt ?? photo.label ?? "",

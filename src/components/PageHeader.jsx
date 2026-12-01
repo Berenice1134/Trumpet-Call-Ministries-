@@ -1,3 +1,11 @@
+/**
+ * Encabezado reutilizable para vistas interiores con etiqueta superior, título y bajada.
+ *
+ * @param {object} props
+ * @param {string} [props.eyebrow] - Texto corto superior (kicker).
+ * @param {string} props.title - Título principal de la página.
+ * @param {string} [props.text] - Párrafo introductorio opcional.
+ */
 export default function PageHeader({ eyebrow, title, text }) {
   return (
     <section className="relative overflow-hidden bg-cream">

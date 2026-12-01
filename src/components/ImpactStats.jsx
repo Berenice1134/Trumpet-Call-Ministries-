@@ -1,3 +1,10 @@
+/**
+ * Cuadrícula de 3 cifras clave de impacto con soporte para tema claro u oscuro.
+ *
+ * @param {object} props
+ * @param {Array<{ value: string, label: string }>} props.items - Estadísticas a mostrar.
+ * @param {"light"|"dark"} [props.variant="light"] - Variante visual según el fondo.
+ */
 export default function ImpactStats({ items, variant = "light" }) {
   const isDark = variant === "dark";
 

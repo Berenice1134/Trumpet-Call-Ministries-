@@ -1412,6 +1412,11 @@ function MissionCard({ item, language = "es" }) {
   );
 }
 
+/**
+ * Vista de Reportes y Transparencia (`/reportes`).
+ * Presenta gráficos históricos de apoyo (2021–2026), fuentes de donación,
+ * distribución de beneficiarios y visor/descarga de infografías PDF bilingües.
+ */
 export default function Reports() {
   const { language, t } = useLanguage();
   const copy = reportsCopy[language] ?? reportsCopy.es;

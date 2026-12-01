@@ -6,8 +6,19 @@ import {
   X,
 } from "lucide-react";
 import { createPortal } from "react-dom";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
+/**
+ * Galería fotográfica destacada que soporta modo `"carousel"` (rotación automática)
+ * o `"mosaic"` (cuadrícula densa), con visor ampliado en pantalla completa vía Portal.
+ *
+ * @param {object} props
+ * @param {Array<{ src: string }>} props.photos - Colección de fotos.
+ * @param {(photo: object) => string} props.getLabel - Devuelve la descripción/alt de cada foto.
+ * @param {string} [props.badge] - Etiqueta decorativa opcional sobre la galería.
+ * @param {(index: number) => void} [props.onImageClick] - Callback al abrir una imagen.
+ * @param {"carousel"|"mosaic"} [props.layout="carousel"] - Distribución visual.
+ */
 export default function FeaturedPhotoGallery({
   photos,
   getLabel,
@@ -28,6 +39,14 @@ export default function FeaturedPhotoGallery({
     return () => window.clearInterval(timer);
   }, [isViewerOpen, photos.length]);
 
+  const previous = useCallback(() => {
+    setActiveIndex((index) => (index - 1 + photos.length) % photos.length);
+  }, [photos.length]);
+
+  const next = useCallback(() => {
+    setActiveIndex((index) => (index + 1) % photos.length);
+  }, [photos.length]);
+
   useEffect(() => {
     if (!isViewerOpen) return undefined;
 
@@ -45,20 +64,12 @@ export default function FeaturedPhotoGallery({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isViewerOpen, photos.length]);
+  }, [isViewerOpen, next, previous]);
 
   const visiblePhotos = useMemo(() => {
     if (!photos.length) return [];
     return [{ index: activeIndex, offset: 0, photo: photos[activeIndex] }];
   }, [activeIndex, photos]);
-
-  function previous() {
-    setActiveIndex((index) => (index - 1 + photos.length) % photos.length);
-  }
-
-  function next() {
-    setActiveIndex((index) => (index + 1) % photos.length);
-  }
 
   if (!photos.length) return null;
 

@@ -1,9 +1,20 @@
 /* global crypto, fetch, localStorage */
 
+/**
+ * Servicio de envío de solicitudes de ayuda.
+ * Intenta persistir en Supabase (`help_requests`), usa `localStorage` como respaldo
+ * si Supabase no está configurado y opcionalmente notifica a un webhook externo.
+ */
+
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL?.replace(/\/rest\/v1\/?$/, "");
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const HELP_REQUEST_WEBHOOK_URL = import.meta.env.VITE_HELP_REQUEST_WEBHOOK_URL;
 
+/**
+ * Normaliza los valores del formulario al esquema esperado por la tabla `help_requests`.
+ *
+ * @param {{ fullName: string, phone: string, message: string, language: string }} values
+ */
 function buildHelpRequestPayload(values) {
   return {
     full_name: values.fullName.trim(),
@@ -66,6 +77,12 @@ function saveLocalFallback(payload) {
   return localRecord;
 }
 
+/**
+ * Envía una solicitud de ayuda desde el sitio web.
+ *
+ * @param {{ fullName: string, phone: string, message: string, language: string }} values
+ * @returns {Promise<{ savedToDatabase: boolean, notificationSent: boolean }>}
+ */
 export async function submitHelpRequest(values) {
   const payload = buildHelpRequestPayload(values);
   const databaseResult = await saveToSupabase(payload);

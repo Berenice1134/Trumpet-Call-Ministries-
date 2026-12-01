@@ -216,9 +216,9 @@ const hospitalPageCopy = {
     allMilestones: "Ver todas las fechas en lista",
     missionsNavLabel: "Ir a misión",
     ctaEyebrow: "¿Cómo puedes ayudar?",
-    ctaTitle: "Cada misión lleva alivio, alimento y esperanza a quien más lo necesita",
+    ctaTitle: "Tu ayuda llega a una mesa, a un hogar y a un corazón",
     ctaText:
-      "Con tu donativo o tu servicio como voluntario, podemos seguir acompañando a niños en el Hospital Infantil y a familias vulnerables en comunidades del Estado de Tlaxcala.",
+      "Con tu donativo o tu tiempo, una familia de Tlaxcala recibe alimento, compañía y la certeza de que no está sola.",
     volunteerCta: "Ser voluntario",
   },
   en: {
@@ -235,9 +235,9 @@ const hospitalPageCopy = {
     allMilestones: "View all dates as list",
     missionsNavLabel: "Jump to mission",
     ctaEyebrow: "How can you help?",
-    ctaTitle: "Every mission brings relief, food, and hope to those who need it most",
+    ctaTitle: "Your help reaches a table, a home, and a heart",
     ctaText:
-      "With your gift or volunteer service, we can continue accompanying children at the Children's Hospital and vulnerable families across the State of Tlaxcala.",
+      "With your gift or your time, a family in Tlaxcala receives food, companionship, and the assurance that they are not alone.",
     volunteerCta: "Volunteer with us",
   },
 };
@@ -766,6 +766,13 @@ function CartolandiaGallery({
 /* ============================================================
    HospitalVisit — página principal de Misiones y Hospital Infantil
    ============================================================ */
+/**
+ * Vista de Misiones y Hospital Infantil (`/misiones` y `/hospital-infantil`).
+ * Mantiene colecciones de fotos separadas sin duplicados entre el encabezado
+ * (`hospitalHeroPhotos`), la galería principal (`hospitalPhotos`) y los hitos
+ * de Fechas importantes (`hospitalMilestones`), además de las misiones de
+ * Cartolandia, Día de Caridad y Asilo de San Judas.
+ */
 export default function HospitalVisit() {
   const { dictionary, language, t } = useLanguage();
   const copy = hospitalPageCopy[language] ?? hospitalPageCopy.es;
@@ -1323,22 +1330,27 @@ export default function HospitalVisit() {
                 {copy.ctaText}
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/voluntarios" className="btn-primary">
-                  {copy.volunteerCta}
-                  <ArrowRight size={16} />
+                <Link to="/donaciones" className="btn-primary">
+                  <HandHeart size={17} />
+                  {language === "en" ? "Donate" : "Donar"}
                 </Link>
-                <Link to="/servicio-domiciliar" className="btn-ghost-light">
-                  {language === "en" ? "Explore Home Care" : "Conocer las visitas a domicilio"}
+                <Link to="/voluntarios" className="btn-ghost-light">
+                  {copy.volunteerCta}
+                  <ArrowRight size={17} />
                 </Link>
               </div>
             </div>
 
             <figure className="photo-frame h-[310px] w-full ring-2 ring-white/15 sm:h-[380px]">
               <img
-                src={`${import.meta.env.BASE_URL}assets/misiones/dia-caridad-caritas-03.jpeg`}
-                alt={copy.ctaTitle}
+                src={`${import.meta.env.BASE_URL}assets/home/ninos-reciben-despensa.jpeg`}
+                alt={
+                  language === "en"
+                    ? "Children receiving a food pantry donation"
+                    : "Niños reciben una despensa"
+                }
                 loading="lazy"
-                className="h-full w-full object-cover object-top"
+                className="h-full w-full object-cover object-center"
               />
             </figure>
           </div>

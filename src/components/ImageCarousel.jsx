@@ -1,6 +1,13 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
+/**
+ * Carrusel de tarjetas con imagen de fondo y texto superpuesto que rota cada 5.2 segundos.
+ *
+ * @param {object} props
+ * @param {Array<{ kicker: string, title: string, text: string, image?: string }>} props.items - Diapositivas.
+ * @param {string} props.label - Etiqueta `aria-label` para accesibilidad.
+ */
 export default function ImageCarousel({ items, label }) {
   const [activeIndex, setActiveIndex] = useState(0);
 

@@ -3,6 +3,10 @@ import { useLanguage } from "../context/useLanguage.js";
 
 const WHATSAPP_NUMBER = "522463307994";
 
+/**
+ * Controles flotantes en la esquina inferior derecha:
+ * acceso rápido a WhatsApp del ministerio y botón para volver al inicio de la página.
+ */
 export default function BackToTop() {
   const { language } = useLanguage();
   const isEnglish = language === "en";

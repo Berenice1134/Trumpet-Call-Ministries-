@@ -5,6 +5,12 @@ import BackToTop from "./BackToTop.jsx";
 import Footer from "./Footer.jsx";
 import Navbar from "./Navbar.jsx";
 
+/**
+ * Contenedor principal compartido por todas las vistas.
+ * Incluye `Navbar`, `Footer`, botón flotante `BackToTop`, desplazamiento suave
+ * hacia anclas (`location.hash`) y animaciones de aparición al hacer scroll
+ * mediante `IntersectionObserver` (respetando `prefers-reduced-motion`).
+ */
 export default function Layout() {
   const location = useLocation();
   const outlet = useOutlet();

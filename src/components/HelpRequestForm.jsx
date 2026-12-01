@@ -8,6 +8,11 @@ const initialValues = {
   message: "",
 };
 
+/**
+ * Formulario de solicitud de ayuda conectado a `submitHelpRequest`.
+ * Muestra retroalimentación localizada según si el registro se guardó en Supabase
+ * o en el respaldo local (`localStorage`).
+ */
 export default function HelpRequestForm() {
   const { language, t } = useLanguage();
   const [values, setValues] = useState(initialValues);

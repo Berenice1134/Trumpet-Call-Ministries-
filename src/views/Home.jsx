@@ -62,7 +62,7 @@ const dashboardItems = [
     to: "/reportes",
     key: "reports",
     icon: FileText,
-    image: asset("home/home-pantry-display.png"),
+    image: asset("home/home-pantry-display.jpg"),
   },
 ];
 
@@ -169,7 +169,7 @@ const ministryTimelineByLanguage = {
       year: "Agosto 2021",
       title: "Inauguración oficial del English Center",
       text: "La inauguración oficial del English Center fortaleció la base de apoyo al ministerio y dio mayor visibilidad al proyecto.",
-      image: "home/ministerio-inicio.png",
+      image: "home/ministerio-inicio.jpg",
       details: [
         "El trabajo educativo y el servicio social empezaron a caminar juntos.",
         "La comunidad pudo ver que el ministerio no solo entregaba ayuda, sino que también buscaba mantenerla.",
@@ -197,7 +197,7 @@ const ministryTimelineByLanguage = {
       year: "Enero 2022",
       title: "Primeras donaciones de Estados Unidos",
       text: "Llegaron las primeras donaciones provenientes de Estados Unidos, abriendo una nueva etapa de apoyo internacional.",
-      image: "home/corazon-estados-unidos-mexico.png",
+      image: "home/corazon-estados-unidos-mexico.jpg",
       details: [
         "El ministerio comenzó a ser sostenido por personas de distintos lugares unidas por una misma misión.",
         "Cada donación ayudó a convertir generosidad en despensas reales para familias vulnerables.",
@@ -368,7 +368,7 @@ const ministryTimelineByLanguage = {
       year: "August 2021",
       title: "Official opening of the English Center",
       text: "The official opening of the English Center strengthened the ministry's support base and brought greater visibility to the project.",
-      image: "home/ministerio-inicio.png",
+      image: "home/ministerio-inicio.jpg",
       details: [
         "Education work and social service began walking together.",
         "The community could see that the ministry did not only give help; it wanted to sustain it.",
@@ -396,7 +396,7 @@ const ministryTimelineByLanguage = {
       year: "January 2022",
       title: "First donations from the United States",
       text: "The first donations from the United States arrived, opening a new stage of international support.",
-      image: "home/corazon-estados-unidos-mexico.png",
+      image: "home/corazon-estados-unidos-mexico.jpg",
       details: [
         "The ministry began to be supported by people from different places united by one mission.",
         "Each donation helped turn generosity into real pantry packages for vulnerable families.",
@@ -578,6 +578,12 @@ const timelineIcons = [
   Award, // 5 años de servicio
 ];
 
+/**
+ * Vista principal (`/`).
+ * Presenta el hero con collage rotativo, el mapa interactivo de cobertura en Tlaxcala,
+ * pestañas de misión/visión, cómo se identifican las necesidades, accesos a áreas del
+ * ministerio, línea del tiempo histórica y llamado final a donar.
+ */
 export default function Home() {
   const { dictionary, language, t } = useLanguage();
   const copy = homePageCopy[language] ?? homePageCopy.es;

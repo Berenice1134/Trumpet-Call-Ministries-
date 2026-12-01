@@ -33,6 +33,10 @@ const footerCopy = {
   },
 };
 
+/**
+ * Pie de página institucional con versículo bíblico, enlaces de navegación,
+ * dirección física en Loma Bonita (Tlaxcala), teléfonos, correo y enlace a WhatsApp.
+ */
 export default function Footer() {
   const { language, t } = useLanguage();
   const copy = footerCopy[language] ?? footerCopy.es;

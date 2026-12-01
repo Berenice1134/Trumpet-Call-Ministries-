@@ -1,6 +1,17 @@
 import { HeartHandshake } from "lucide-react";
 import { useLanguage } from "../context/useLanguage.js";
 
+/**
+ * Tarjeta de opción de donación (monto fijo o personalizado).
+ * Al pulsar el botón ejecuta `onDonate` o desplaza suavemente hacia `#transferencias`.
+ *
+ * @param {object} props
+ * @param {string} props.title - Nombre del plan.
+ * @param {string} props.text - Descripción del apoyo.
+ * @param {string} [props.amount] - Monto sugerido (cuando `custom` es falso).
+ * @param {boolean} [props.custom] - Si es verdadero, muestra un campo numérico libre.
+ * @param {() => void} [props.onDonate] - Manejador opcional al pulsar "Donar ahora".
+ */
 export default function DonationCard({ title, text, amount, custom, onDonate }) {
   const { t } = useLanguage();
   const handleDonate = () => {

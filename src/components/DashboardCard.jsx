@@ -2,6 +2,16 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage.js";
 
+/**
+ * Tarjeta clicable que enlaza a una sección del ministerio con ícono, título y resumen.
+ *
+ * @param {object} props
+ * @param {number} [props.delay=0] - Retraso en ms para la animación de entrada.
+ * @param {import("react").ComponentType<{ size?: number }>} props.icon - Ícono de Lucide.
+ * @param {string} props.title - Título de la tarjeta.
+ * @param {string} props.text - Descripción breve.
+ * @param {string} props.to - Ruta destino de React Router.
+ */
 export default function DashboardCard({ delay = 0, icon, title, text, to }) {
   const { t } = useLanguage();
   const CardIcon = icon;

@@ -120,6 +120,11 @@ const menuGroupsByLanguage = {
   ],
 };
 
+/**
+ * Barra de navegación fija superior con menús desplegables por sección,
+ * navegación a anclas internas (`#id`), selector de idioma (`ES` / `EN`),
+ * botón directo a Donaciones y menú responsivo para móvil.
+ */
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);

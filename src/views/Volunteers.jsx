@@ -1,4 +1,4 @@
-﻿import {
+import {
   BookOpen,
   ChevronDown,
   ChevronLeft,
@@ -848,6 +848,12 @@ const TestimonialModal = ({ testimonial, onClose, copy }) => {
   );
 };
 
+/**
+ * Vista de Voluntarios (`/voluntarios`).
+ * Muestra los grupos activos de voluntariado (`volunteerGroups`) con sus galerías
+ * fotográficas y visor ampliado, historias de reciprocidad, testimonios y llamado
+ * a integrarse al servicio.
+ */
 export default function Volunteers() {
   const { language, t } = useLanguage();
   const copy = volunteerPageCopy[language] ?? volunteerPageCopy.es;

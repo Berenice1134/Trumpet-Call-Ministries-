@@ -1,3 +1,11 @@
+/**
+ * Tarjeta informativa genérica con ícono opcional, título y contenido libre.
+ *
+ * @param {object} props
+ * @param {import("react").ComponentType<{ size?: number }>} [props.icon] - Ícono de Lucide.
+ * @param {string} props.title - Título de la tarjeta.
+ * @param {import("react").ReactNode} props.children - Cuerpo de la tarjeta.
+ */
 export default function InfoCard({ icon: Icon, title, children }) {
   return (
     <article className="soft-card">

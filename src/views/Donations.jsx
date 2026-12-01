@@ -274,6 +274,12 @@ function KermesPhotoCarousel({ photos, copy, language }) {
   );
 }
 
+/**
+ * Vista de Donaciones (`/donaciones`).
+ * Incluye portada principal, planes de apoyo mensual/personalizado (`donationPlans`),
+ * datos bancarios con copia al portapapeles y selector de concepto, carta de la
+ * directora, versículos bíblicos y galería de la Kermés Invierno Mágico.
+ */
 export default function Donations() {
   const { language, t } = useLanguage();
   const copy = donationPageCopy[language] ?? donationPageCopy.es;
@@ -774,7 +780,7 @@ export default function Donations() {
             <div id="impacto" className="scroll-mt-28 space-y-6">
               <figure className="photo-frame h-[310px] w-full sm:h-[350px]">
                 <img
-                  src={asset("home/home-pantry-display.png")}
+                  src={asset("home/home-pantry-display.jpg")}
                   alt={
                     language === "en"
                       ? "Food pantry packages prepared with donations"
@@ -826,7 +832,7 @@ export default function Donations() {
             <aside className="reveal space-y-6">
               <figure className="photo-frame h-[400px] w-full sm:h-[460px]">
                 <img
-                  src={asset("directora/andrea-byrn.png")}
+                  src={asset("directora/andrea-byrn.jpg")}
                   alt={
                     language === "en"
                       ? "Andrea Byrn, Director of Trumpet Call Ministries"

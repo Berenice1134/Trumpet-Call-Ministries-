@@ -27,43 +27,43 @@ import { useLanguage } from "../context/useLanguage.js";
 const homeCarePhotos = [
   {
     key: "carBags",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-02.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-02.jpg`,
   },
   {
     key: "pantryDisplay",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-03.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-03.jpg`,
   },
   {
     key: "coupleVisit",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-04.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-04.jpg`,
   },
   {
     key: "familySupport",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-05.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-05.jpg`,
   },
   {
     key: "tablePantry",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-06.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-06.jpg`,
   },
   {
     key: "singlePantry",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-07.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-07.jpg`,
   },
   {
     key: "outdoorFamily",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-08.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-08.jpg`,
   },
   {
     key: "twoBags",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-09.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-09.jpg`,
   },
   {
     key: "personalDelivery",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-10.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-10.jpg`,
   },
   {
     key: "elderPantry",
-    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-11.png`,
+    src: `${import.meta.env.BASE_URL}assets/servicio-domiciliar/domiciliar-11.jpg`,
   },
   {
     key: "homeFamily",
@@ -587,6 +587,12 @@ const serviceCommunities = [
 /* ============================================================
    Vista del visitas a domicilio: cobertura, historia, resultados y actividades.
    ============================================================ */
+/**
+ * Vista de Servicio Domiciliar (`/servicio-domiciliar`).
+ * Reúne la portada del programa, galería de historias (`AutoImageCarousel`),
+ * cobertura en 12 comunidades de Tlaxcala, trayectoria histórica, métricas de impacto,
+ * actividades y planes de apadrinamiento.
+ */
 export default function HomeCare() {
   const { dictionary, language, t } = useLanguage();
   const copy = homeCarePageCopy[language] ?? homeCarePageCopy.es;

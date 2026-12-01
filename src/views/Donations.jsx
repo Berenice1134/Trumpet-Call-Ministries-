@@ -340,7 +340,7 @@ export default function Donations() {
       description: t("donations.homeText"),
       amount: "$250",
       subtitle: copy.perMonth,
-      image: asset("donaciones/apoyo-mensual-domiciliar.jpg"),
+      image: asset("donaciones/apoyo-mensual-domiciliar.png"),
       imageAlt:
         language === "en"
           ? "Monthly home care pantry delivery"

@@ -20,6 +20,14 @@ import {
 import AutoImageCarousel from "../components/AutoImageCarousel.jsx";
 import { useLanguage } from "../context/useLanguage.js";
 
+const homeCareHeroPhotos = [
+  `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/portada-servicio-domiciliar.jpeg`,
+  ...Array.from({ length: 3 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/hero/servicio-domiciliar-${number}.jpeg`;
+  }),
+];
+
 /* ============================================================
    Catálogo de imágenes y metadatos usados por las galerías de servicio.
    Las claves permiten componer selecciones por sección sin duplicar rutas.
@@ -601,6 +609,14 @@ export default function HomeCare() {
   const [activeTimelineIndex, setActiveTimelineIndex] = useState(0);
   const [showTimelineDetails, setShowTimelineDetails] = useState(false);
   const [showAllCommunities, setShowAllCommunities] = useState(false);
+  const [activeHeroPhotoIndex, setActiveHeroPhotoIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveHeroPhotoIndex((index) => (index + 1) % homeCareHeroPhotos.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const activeTimelineItem =
     homeCareTimeline[activeTimelineIndex] ?? homeCareTimeline[0];
@@ -659,21 +675,33 @@ export default function HomeCare() {
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <figure className="photo-frame h-[370px] w-full ring-2 ring-white/15 sm:h-[460px] lg:h-[500px]">
+            <div className="grid grid-cols-12 items-center gap-3 sm:gap-4">
+              <figure className="photo-frame col-span-7 h-[350px] w-full ring-2 ring-white/15 sm:h-[460px] lg:h-[500px]">
                 <img
-                  src={
-                    findPhoto("homeVisitPantryTable")?.src ??
-                    `${import.meta.env.BASE_URL}assets/servicio-domiciliar/visita-domiciliar/portada-servicio-domiciliar.jpeg`
-                  }
-                  alt={t("homeCare.photoLabels.homeVisitPantryTable")}
-                  className="h-full w-full object-cover object-top"
+                  key={homeCareHeroPhotos[activeHeroPhotoIndex]}
+                  src={homeCareHeroPhotos[activeHeroPhotoIndex]}
+                  alt={language === "en" ? "Home visit and family support" : "Visita domiciliar y apoyo a una familia"}
+                  className="gallery-photo-enter h-full w-full object-cover object-top"
                 />
                 <div className="photo-overlay" />
                 <figcaption className="absolute bottom-4 left-5 right-5 text-sm font-semibold text-white/95">
-                  {t("homeCare.photoLabels.homeVisitPantryTable")}
+                  {language === "en" ? "Home visits and family support" : "Visitas y apoyo a familias"}
                 </figcaption>
               </figure>
+              <div className="col-span-5 grid gap-3 sm:gap-4">
+                {[1, 2].map((offset) => {
+                  const photoIndex = (activeHeroPhotoIndex + offset) % homeCareHeroPhotos.length;
+                  return (
+                    <figure key={homeCareHeroPhotos[photoIndex]} className="photo-frame h-[168px] w-full ring-2 ring-white/15 sm:h-[222px]">
+                      <img
+                        src={homeCareHeroPhotos[photoIndex]}
+                        alt={language === "en" ? "Home visit and family support" : "Visita domiciliar y apoyo a una familia"}
+                        className="gallery-photo-enter h-full w-full object-cover object-top"
+                      />
+                    </figure>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

@@ -467,21 +467,6 @@ const GroupPhotoCarousel = ({ photos, title, language }) => {
             className="gallery-photo-enter relative z-10 h-full w-full object-contain p-2 sm:p-4"
             loading={currentIndex === 0 ? "eager" : "lazy"}
           />
-          <div className="photo-overlay z-20" />
-
-          <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 p-4 sm:p-6">
-            <div className="min-w-0">
-              <p className="truncate font-display text-base font-semibold text-white sm:text-xl">
-                {title}
-              </p>
-              <p className="mt-0.5 text-xs font-medium text-white/75">
-                {language === "en" ? "Photo" : "Fotografía"} {currentIndex + 1} / {totalSlides}
-              </p>
-            </div>
-            <span className="shrink-0 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-md">
-              {currentIndex + 1} / {totalSlides}
-            </span>
-          </figcaption>
 
           <button
             type="button"

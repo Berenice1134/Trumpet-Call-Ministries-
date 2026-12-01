@@ -769,6 +769,7 @@ export default function HomeCare() {
               <AutoImageCarousel
                 photos={heroPhotos}
                 language={language}
+                enableFullscreen
                 heightClassName="h-[350px] sm:h-[440px] lg:h-[480px]"
               />
             </div>

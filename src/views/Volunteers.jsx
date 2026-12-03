@@ -1,4 +1,4 @@
-import {
+﻿import {
   BookOpen,
   ChevronDown,
   ChevronLeft,
@@ -23,11 +23,6 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage.js";
-
-const volunteerHeroPhotos = Array.from({ length: 6 }, (_, index) => {
-  const number = String(index + 1).padStart(2, "0");
-  return `${import.meta.env.BASE_URL}assets/voluntarios/hero/voluntarios-hero-${number}.jpeg`;
-});
 
 const volunteerGroups = [
   {
@@ -82,7 +77,6 @@ const volunteerGroups = [
       { key: "sd5", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-05.jpeg` },
       { key: "sd6", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-06.jpeg` },
       { key: "sd7", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-07.jpeg` },
-      { key: "sd8", src: `${import.meta.env.BASE_URL}assets/voluntarios/senda-de-vida/senda-de-vida-08.jpeg` },
     ],
   },
   {
@@ -851,14 +845,6 @@ export default function Volunteers() {
   const [selectedGroup, setSelectedGroup] = useState(volunteerGroups[0]);
   const [showGroupImpact, setShowGroupImpact] = useState(false);
   const [activeTestimonialCategory, setActiveTestimonialCategory] = useState(0);
-  const [activeHeroPhotoIndex, setActiveHeroPhotoIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveHeroPhotoIndex((index) => (index + 1) % volunteerHeroPhotos.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const getGroupContent = (group) => {
     const isEn = language === "en";
@@ -935,34 +921,18 @@ export default function Volunteers() {
               </div>
             </div>
 
-            <div className="grid grid-cols-12 items-center gap-3 sm:gap-4 lg:col-span-6">
-              <figure className="photo-frame col-span-7 h-[350px] w-full shadow-2xl ring-1 ring-white/15 sm:h-[460px]">
+            <div className="lg:col-span-6">
+              <figure className="photo-frame aspect-[4/3] w-full shadow-2xl ring-1 ring-white/15">
                 <img
-                  key={volunteerHeroPhotos[activeHeroPhotoIndex]}
-                  src={volunteerHeroPhotos[activeHeroPhotoIndex]}
-                  alt={language === "en" ? "Volunteers serving the community" : "Voluntarios sirviendo a la comunidad"}
-                  className="gallery-photo-enter h-full w-full object-cover object-top"
+                  src={`${import.meta.env.BASE_URL}assets/voluntarios/voluntarios-inicio.jpeg`}
+                  alt={t("volunteers.title")}
+                  className="h-full w-full object-cover object-center"
                 />
                 <div className="photo-overlay" />
                 <figcaption className="absolute bottom-5 left-5 right-5 text-sm font-semibold text-white">
                   {t("volunteers.carouselLabel")}
                 </figcaption>
               </figure>
-              <div className="col-span-5 grid gap-3 sm:gap-4">
-                {[1, 2].map((offset) => {
-                  const photoIndex = (activeHeroPhotoIndex + offset) % volunteerHeroPhotos.length;
-                  return (
-                    <figure key={volunteerHeroPhotos[photoIndex]} className="photo-frame h-[168px] w-full ring-1 ring-white/15 sm:h-[222px]">
-                      <img
-                        key={volunteerHeroPhotos[photoIndex]}
-                        src={volunteerHeroPhotos[photoIndex]}
-                        alt={language === "en" ? "Volunteers serving the community" : "Voluntarios sirviendo a la comunidad"}
-                        className="gallery-photo-enter h-full w-full object-cover object-top"
-                      />
-                    </figure>
-                  );
-                })}
-              </div>
             </div>
           </div>
         </div>

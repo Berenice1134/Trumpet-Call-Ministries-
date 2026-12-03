@@ -26,7 +26,7 @@ import {
 import { useLanguage } from "../context/useLanguage.js";
 
 const hospitalPhotos = [
-  ...Array.from({ length: 4 }, (_, index) => ({
+  ...Array.from({ length: 5 }, (_, index) => ({
     key: `hospitalNew${String(index + 1).padStart(2, "0")}`,
     src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-${String(index + 1).padStart(2, "0")}.jpeg`,
   })),
@@ -40,49 +40,14 @@ const hospitalPhotos = [
     key: name,
     src: `${import.meta.env.BASE_URL}assets/hospital-infantil/${name}.jpeg`,
   })),
-  ...Array.from({ length: 16 }, (_, index) => index + 6)
-    .filter((number) => ![11, 13, 19, 20].includes(number))
-    .map((number) => ({
-      key: `hospitalNew${String(number).padStart(2, "0")}`,
-      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-${String(number).padStart(2, "0")}.jpeg`,
-    })),
+  ...Array.from({ length: 16 }, (_, index) => ({
+    key: `hospitalNew${String(index + 6).padStart(2, "0")}`,
+    src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-${String(index + 6).padStart(2, "0")}.jpeg`,
+  })),
   ...["img_2675", "img_2659", "img_2596", "img_2668"].map((name) => ({
     key: name,
     src: `${import.meta.env.BASE_URL}assets/hospital-infantil/${name}.jpeg`,
   })),
-];
-
-const hospitalHeroPhotos = [
-  ...Array.from({ length: 5 }, (_, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    return {
-      key: `hitNovember2026${number}`,
-      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-noviembre-2026-${number}.jpeg`,
-      labelEs: [
-        "Actividades y apoyo para niños en el hospital",
-        "Entrega de apoyo y actividades en el HIT",
-        "Acompañamiento a familias en el hospital",
-        "Apoyo a una paciente y personal del hospital",
-        "Entrega de apoyo durante una visita al HIT",
-      ][index],
-      labelEn: [
-        "Activities and support for children at the hospital",
-        "Support and activities at the HIT",
-        "Supporting families at the hospital",
-        "Support for a patient and hospital staff",
-        "Providing support during a HIT visit",
-      ][index],
-    };
-  }),
-  ...Array.from({ length: 3 }, (_, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    return {
-      key: `hitDecember2026${number}`,
-      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-diciembre-2026-${number}.jpeg`,
-      labelEs: "Acompañamiento y apoyo a niños y familias",
-      labelEn: "Care and support for children and families",
-    };
-  }),
 ];
 
 const cartolandiaFirstVisitPhotos = Array.from({ length: 21 }, (_, index) => ({
@@ -225,9 +190,9 @@ const hospitalPageCopy = {
     allMilestones: "Ver todas las fechas en lista",
     missionsNavLabel: "Ir a misión",
     ctaEyebrow: "¿Cómo puedes ayudar?",
-    ctaTitle: "Tu ayuda llega a una mesa, a un hogar y a un corazón",
+    ctaTitle: "Cada misión lleva alivio, alimento y esperanza a quien más lo necesita",
     ctaText:
-      "Con tu donativo o tu tiempo, una familia de Tlaxcala recibe alimento, compañía y la certeza de que no está sola.",
+      "Con tu donativo o tu servicio como voluntario, podemos seguir acompañando a niños en el Hospital Infantil y a familias vulnerables en comunidades del Estado de Tlaxcala.",
     volunteerCta: "Ser voluntario",
   },
   en: {
@@ -244,9 +209,9 @@ const hospitalPageCopy = {
     allMilestones: "View all dates as list",
     missionsNavLabel: "Jump to mission",
     ctaEyebrow: "How can you help?",
-    ctaTitle: "Your help reaches a table, a home, and a heart",
+    ctaTitle: "Every mission brings relief, food, and hope to those who need it most",
     ctaText:
-      "With your gift or your time, a family in Tlaxcala receives food, companionship, and the assurance that they are not alone.",
+      "With your gift or volunteer service, we can continue accompanying children at the Children's Hospital and vulnerable families across the State of Tlaxcala.",
     volunteerCta: "Volunteer with us",
   },
 };
@@ -287,7 +252,7 @@ const hospitalMilestones = [
     textEn:
       "The Children's Hospital of Tlaxcala asked the ministry to sponsor the nephrology area, as it is often overlooked.",
     icon: Star,
-    photoSrc: `${import.meta.env.BASE_URL}assets/misiones/timeline-enero-2026.jpeg`,
+    photoSrc: `${import.meta.env.BASE_URL}assets/hospital-infantil/hito-01-enero.jpg`,
   },
   {
     dateEs: "27 de febrero",
@@ -347,7 +312,7 @@ const hospitalMilestones = [
     textEn:
       "Special pajamas were distributed to cover the body without needing to remove all clothing, allowing only the catheter area to be uncovered; sandals and Hypafix bands to secure the catheter were also delivered.",
     icon: HeartPulse,
-    photoSrc: `${import.meta.env.BASE_URL}assets/hospital-infantil/hospital-nuevo-05.jpeg`,
+    photoIndex: 4,
   },
   {
     dateEs: "2027",
@@ -359,7 +324,7 @@ const hospitalMilestones = [
     textEn:
       "The ministry seeks to meet the needs of children in the nephrology area of the Children's Hospital of Tlaxcala.",
     icon: Target,
-    photoSrc: `${import.meta.env.BASE_URL}assets/hospital-infantil/hito-2027.jpeg`,
+    photoIndex: 20,
   },
 ];
 
@@ -775,13 +740,6 @@ function CartolandiaGallery({
 /* ============================================================
    HospitalVisit — página principal de Misiones y Hospital Infantil
    ============================================================ */
-/**
- * Vista de Misiones y Hospital Infantil (`/misiones` y `/hospital-infantil`).
- * Mantiene colecciones de fotos separadas sin duplicados entre el encabezado
- * (`hospitalHeroPhotos`), la galería principal (`hospitalPhotos`) y los hitos
- * de Fechas importantes (`hospitalMilestones`), además de las misiones de
- * Cartolandia, Día de Caridad y Asilo de San Judas.
- */
 export default function HospitalVisit() {
   const { dictionary, language, t } = useLanguage();
   const copy = hospitalPageCopy[language] ?? hospitalPageCopy.es;
@@ -790,7 +748,6 @@ export default function HospitalVisit() {
 
   const [lightbox, setLightbox] = useState(null);
   const [showFullStory, setShowFullStory] = useState(false);
-  const [activeHospitalHeroPhotoIndex, setActiveHospitalHeroPhotoIndex] = useState(0);
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState(0);
 
   const openLightbox = (photos, index = 0) => setLightbox({ photos, index });
@@ -815,13 +772,6 @@ export default function HospitalVisit() {
   const activeMilestonePhoto =
     milestonePhotosDisplay[activeMilestoneIndex] ?? milestonePhotosDisplay[0];
   const milestoneProgress = ((activeMilestoneIndex + 1) / hospitalMilestones.length) * 100;
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveHospitalHeroPhotoIndex((index) => (index + 1) % hospitalHeroPhotos.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const goPrevMilestone = () =>
     setActiveMilestoneIndex((curr) =>
@@ -873,35 +823,18 @@ export default function HospitalVisit() {
               </div>
             </div>
 
-            <div className="grid grid-cols-12 items-center gap-3 sm:gap-4">
-              <figure className="photo-frame col-span-7 h-[350px] w-full ring-2 ring-white/15 sm:h-[460px]">
+            <div className="mx-auto w-full max-w-md lg:max-w-none">
+              <figure className="photo-frame h-[370px] w-full ring-2 ring-white/15 sm:h-[460px] lg:h-[500px]">
                 <img
-                  key={hospitalHeroPhotos[activeHospitalHeroPhotoIndex].src}
-                  src={hospitalHeroPhotos[activeHospitalHeroPhotoIndex].src}
-                  alt={language === "en" ? "Children's Hospital visit" : "Visita al Hospital Infantil"}
-                  className="gallery-photo-enter h-full w-full object-cover object-top"
+                  src={hospitalPhotos[5].src}
+                  alt={t("hospital.photoLabels.hit-visita-agosto-01")}
+                  className="h-full w-full object-cover object-top"
                 />
                 <div className="photo-overlay" />
+                <figcaption className="absolute bottom-5 left-5 right-5 text-sm font-semibold text-white/95">
+                  {t("hospital.photoLabels.hospitalNew06")}
+                </figcaption>
               </figure>
-              <div className="col-span-5 grid gap-3 sm:gap-4">
-                {[1, 2].map((offset) => {
-                  const photo = hospitalHeroPhotos[
-                    (activeHospitalHeroPhotoIndex + offset) % hospitalHeroPhotos.length
-                  ];
-                  return (
-                    <figure
-                      key={photo.src}
-                      className="photo-frame h-[168px] w-full ring-2 ring-white/15 sm:h-[222px]"
-                    >
-                      <img
-                        src={photo.src}
-                        alt={language === "en" ? "Children's Hospital visit" : "Visita al Hospital Infantil"}
-                        className="gallery-photo-enter h-full w-full object-cover object-top"
-                      />
-                    </figure>
-                  );
-                })}
-              </div>
             </div>
           </div>
 
@@ -1339,27 +1272,22 @@ export default function HospitalVisit() {
                 {copy.ctaText}
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/donaciones" className="btn-primary">
-                  <HandHeart size={17} />
-                  {language === "en" ? "Donate" : "Donar"}
-                </Link>
-                <Link to="/voluntarios" className="btn-ghost-light">
+                <Link to="/voluntarios" className="btn-primary">
                   {copy.volunteerCta}
-                  <ArrowRight size={17} />
+                  <ArrowRight size={16} />
+                </Link>
+                <Link to="/servicio-domiciliar" className="btn-ghost-light">
+                  {language === "en" ? "Explore Home Care" : "Conocer las visitas a domicilio"}
                 </Link>
               </div>
             </div>
 
             <figure className="photo-frame h-[310px] w-full ring-2 ring-white/15 sm:h-[380px]">
               <img
-                src={`${import.meta.env.BASE_URL}assets/home/ninos-reciben-despensa.jpeg`}
-                alt={
-                  language === "en"
-                    ? "Children receiving a food pantry donation"
-                    : "Niños reciben una despensa"
-                }
+                src={`${import.meta.env.BASE_URL}assets/misiones/dia-caridad-caritas-03.jpeg`}
+                alt={copy.ctaTitle}
                 loading="lazy"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-top"
               />
             </figure>
           </div>

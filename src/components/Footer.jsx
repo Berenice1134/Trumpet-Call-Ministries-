@@ -42,8 +42,8 @@ export default function Footer() {
   const copy = footerCopy[language] ?? footerCopy.es;
   const verse =
     language === "en"
-      ? "\u201cWhatever you did for one of the least of these brothers and sisters of mine, you did for me.\u201d \u2014 Matthew 25:40"
-      : "\u201cEn cuanto lo hicisteis a uno de estos mis hermanos más pequeños, a mí lo hicisteis.\u201d \u2014 Mateo 25:40";
+      ? "\u201c1 John 3:17–18: Calls us to love not only with words, but with actions, sharing what we have with those in need. \u201d \u2014 Matthew 25:40"
+      : "\u201c1 Juan 3:17–18: Llama a amar no solo de palabra, sino con hechos y compartiendo con quien tiene necesidad. \u201d \u2014 Mateo 25:40";
 
   return (
     <footer className="relative overflow-hidden bg-ink text-white">

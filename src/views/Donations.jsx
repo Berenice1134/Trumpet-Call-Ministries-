@@ -340,7 +340,7 @@ export default function Donations() {
       description: t("donations.homeText"),
       amount: "$250",
       subtitle: copy.perMonth,
-      image: asset("donaciones/apoyo-mensual-domiciliar.png"),
+      image: asset("donaciones/apoyo-mensual-domiciliar.jpeg"),
       imageAlt:
         language === "en"
           ? "Monthly home care pantry delivery"
@@ -460,8 +460,8 @@ export default function Donations() {
                   src={asset("donaciones/donaciones-principal.jpg")}
                   alt={
                     language === "en"
-                      ? "Child hugging food support delivered by the ministry in the State of Tlaxcala"
-                      : "Niña abrazando el alimento entregado por el ministerio en el Estado de Tlaxcala"
+                      ? "Volunteers delivering pantry support to older adults in Tlaxcala"
+                      : "Voluntarios entregando despensas a adultos mayores en Tlaxcala"
                   }
                   className="h-full w-full object-cover object-top"
                 />

@@ -50,6 +50,23 @@ const hospitalPhotos = [
   })),
 ];
 
+const hospitalHeroPhotos = [
+  ...Array.from({ length: 5 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      key: `hitNovember2026${number}`,
+      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-noviembre-2026-${number}.jpeg`,
+    };
+  }),
+  ...Array.from({ length: 3 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      key: `hitDecember2026${number}`,
+      src: `${import.meta.env.BASE_URL}assets/hospital-infantil/hit-diciembre-2026-${number}.jpeg`,
+    };
+  }),
+];
+
 const cartolandiaFirstVisitPhotos = Array.from({ length: 21 }, (_, index) => ({
   src: `${import.meta.env.BASE_URL}assets/misiones/cartolandia-primera-${String(index + 1).padStart(2, "0")}.jpeg`,
   label: `Primera visita a Cartolandia, foto ${index + 1}`,
@@ -252,7 +269,7 @@ const hospitalMilestones = [
     textEn:
       "The Children's Hospital of Tlaxcala asked the ministry to sponsor the nephrology area, as it is often overlooked.",
     icon: Star,
-    photoSrc: `${import.meta.env.BASE_URL}assets/hospital-infantil/hito-01-enero.jpg`,
+    photoSrc: `${import.meta.env.BASE_URL}assets/misiones/timeline-enero-2026.jpeg`,
   },
   {
     dateEs: "27 de febrero",
@@ -748,6 +765,7 @@ export default function HospitalVisit() {
 
   const [lightbox, setLightbox] = useState(null);
   const [showFullStory, setShowFullStory] = useState(false);
+  const [activeHospitalHeroPhotoIndex, setActiveHospitalHeroPhotoIndex] = useState(0);
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState(0);
 
   const openLightbox = (photos, index = 0) => setLightbox({ photos, index });
@@ -772,6 +790,13 @@ export default function HospitalVisit() {
   const activeMilestonePhoto =
     milestonePhotosDisplay[activeMilestoneIndex] ?? milestonePhotosDisplay[0];
   const milestoneProgress = ((activeMilestoneIndex + 1) / hospitalMilestones.length) * 100;
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveHospitalHeroPhotoIndex((index) => (index + 1) % hospitalHeroPhotos.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const goPrevMilestone = () =>
     setActiveMilestoneIndex((curr) =>
@@ -823,18 +848,35 @@ export default function HospitalVisit() {
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-md lg:max-w-none">
-              <figure className="photo-frame h-[370px] w-full ring-2 ring-white/15 sm:h-[460px] lg:h-[500px]">
+            <div className="grid grid-cols-12 items-center gap-3 sm:gap-4">
+              <figure className="photo-frame col-span-7 h-[350px] w-full ring-2 ring-white/15 sm:h-[460px]">
                 <img
-                  src={hospitalPhotos[5].src}
-                  alt={t("hospital.photoLabels.hit-visita-agosto-01")}
-                  className="h-full w-full object-cover object-top"
+                  key={hospitalHeroPhotos[activeHospitalHeroPhotoIndex].src}
+                  src={hospitalHeroPhotos[activeHospitalHeroPhotoIndex].src}
+                  alt={language === "en" ? "Children's Hospital visit" : "Visita al Hospital Infantil"}
+                  className="gallery-photo-enter h-full w-full object-cover object-top"
                 />
                 <div className="photo-overlay" />
-                <figcaption className="absolute bottom-5 left-5 right-5 text-sm font-semibold text-white/95">
-                  {t("hospital.photoLabels.hospitalNew06")}
-                </figcaption>
               </figure>
+              <div className="col-span-5 grid gap-3 sm:gap-4">
+                {[1, 2].map((offset) => {
+                  const photo = hospitalHeroPhotos[
+                    (activeHospitalHeroPhotoIndex + offset) % hospitalHeroPhotos.length
+                  ];
+                  return (
+                    <figure
+                      key={photo.src}
+                      className="photo-frame h-[168px] w-full ring-2 ring-white/15 sm:h-[222px]"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={language === "en" ? "Children's Hospital visit" : "Visita al Hospital Infantil"}
+                        className="gallery-photo-enter h-full w-full object-cover object-top"
+                      />
+                    </figure>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

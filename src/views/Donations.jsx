@@ -338,7 +338,7 @@ export default function Donations() {
       icon: Home,
       title: t("donations.monthlyHome"),
       description: t("donations.homeText"),
-      amount: "$250",
+      amount: language === "en" ? "≈ $15 USD" : "$250 MXN",
       subtitle: copy.perMonth,
       image: asset("donaciones/apoyo-mensual-domiciliar.jpeg"),
       imageAlt:
@@ -353,7 +353,7 @@ export default function Donations() {
       icon: Hospital,
       title: t("donations.monthlyHospital"),
       description: t("donations.hospitalText"),
-      amount: "$500",
+      amount: language === "en" ? "≈ $30 USD" : "$500 MXN",
       subtitle: copy.perMonth,
       image: asset("donaciones/opcion-mensual-hospital.jpg"),
       imageAlt:

@@ -1085,21 +1085,18 @@ export default function Home() {
           </div>
 
           {/* Tarjeta del suceso activo con fotografía o video */}
-          <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
-            <div className="relative flex h-[520px] flex-col gap-5 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-ink via-[#0D2B52] to-[#0A1E3C] p-5 text-white shadow-photo sm:h-[680px] sm:p-7 lg:col-span-7">
+          <div className="mt-8 grid min-w-0 w-full items-stretch gap-8 lg:grid-cols-12">
+            <div className="relative flex min-w-0 w-full flex-col gap-5 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-ink via-[#0D2B52] to-[#0A1E3C] p-5 text-white shadow-photo sm:h-[680px] sm:p-7 lg:col-span-7">
               <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-ember/25 blur-3xl" />
               <div className="pointer-events-none absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-ministry-teal/20 blur-3xl" />
 
-              <div className="relative z-10 flex items-center justify-between gap-4">
+              <div className="relative z-10 flex min-w-0 flex-wrap items-center justify-between gap-3">
                 <span className="rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white ring-1 ring-white/15 backdrop-blur">
                   {activeTimelineItem.stat}
                 </span>
-                <span className="text-sm font-bold uppercase tracking-wider text-ember-light">
-                  {language === "en" ? "Key event" : "Suceso relevante"} {String(activeTimelineIndex + 1).padStart(2, "0")}
-                </span>
               </div>
 
-              <div className="relative z-10 h-[260px] w-full sm:h-[440px]">
+              <div className="relative z-10 h-[260px] min-w-0 w-full sm:h-[440px]">
                 {activeTimelineItem.video ? (
                   <video
                     className="h-full w-full rounded-2xl bg-black object-contain"
@@ -1115,7 +1112,7 @@ export default function Home() {
                   <img
                     src={asset(activeTimelineItem.image)}
                     alt={language === "en" ? "Ministry community and service" : "Comunidad y servicio del ministerio"}
-                    className="h-full w-full rounded-2xl bg-white object-cover"
+                    className="h-full w-full max-w-full rounded-2xl bg-white object-cover"
                     style={{ objectPosition: activeTimelineItem.imagePosition ?? "center" }}
                     loading="lazy"
                   />
@@ -1133,7 +1130,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="soft-card flex flex-col justify-between lg:col-span-5">
+            <div className="soft-card flex min-w-0 flex-col justify-between lg:col-span-5">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-ember">
                   {activeTimelineItem.year}
